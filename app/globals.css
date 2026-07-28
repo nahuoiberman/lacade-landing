@@ -1,26 +1,116 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  /* Paleta Lacadé — sale de la carta impresa del bodegón (navy + celeste Racing) */
+  --color-navy-950: oklch(0.14 0.04 252);
+  --color-navy-900: oklch(0.19 0.05 252);
+  --color-navy-800: oklch(0.24 0.055 252);
+  --color-navy-700: oklch(0.31 0.06 250);
+  --color-celeste-600: oklch(0.62 0.135 235);
+  --color-celeste-500: oklch(0.72 0.13 232);
+  --color-celeste-300: oklch(0.84 0.08 228);
+  --color-celeste-100: oklch(0.93 0.035 228);
+  --color-hielo: oklch(0.955 0.01 235);
+  --color-blanco: oklch(0.985 0.003 230);
+  --color-tinta: oklch(0.21 0.045 252);
+  --color-verde: oklch(0.72 0.14 150);
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-display: var(--font-anton), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-script: var(--font-yellowtail), cursive;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --animate-marquee: marquee 28s linear infinite;
+  --animate-kenburns: kenburns 26s ease-out both;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes kenburns {
+    from {
+      transform: scale(1.02) translateY(0);
+    }
+    to {
+      transform: scale(1.16) translateY(-2%);
+    }
   }
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-navy-900);
+  color: var(--color-blanco);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-celeste-500);
+  color: var(--color-navy-950);
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-celeste-500);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* Título display: trapo de tribuna */
+.display {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 0.98;
+}
+
+.script {
+  font-family: var(--font-script);
+}
+
+/* Puntitos de carta impresa entre plato y precio */
+.leader {
+  border-bottom: 2px dotted color-mix(in oklch, currentColor 30%, transparent);
+  transform: translateY(-0.35em);
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lacadé — El bodegón de Racing Club
 
-## Getting Started
+Sitio one-page con scroll-telling para Lacadé, el bodegón de Racing en la sede
+social de Villa del Parque (Nogoyá 3051, CABA).
 
-First, run the development server:
+## Correr el proyecto
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # build de producción (100% estático)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Estructura
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `app/page.tsx` — arma la página: Hero → Marquee → Historia → Ídolos → Carta → Galería → Reservá → Footer.
+- `components/` — una sección por archivo.
+- `data/menu.ts` — **la carta completa** transcripta del PDF de julio 2026, con links, horarios y notas. Para actualizar precios o platos, editar solo este archivo.
+- `lib/images.ts` — registro central de imágenes del sitio.
+- `public/carta-lacade.pdf` — la carta impresa descargable.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Personalización rápida
 
-## Learn More
+- **Video del hero**: soltar un `hero.mp4` en `public/` (idealmente footage real de la
+  hinchada o del local, del IG @bodegon.lacade) y el hero lo usa automáticamente
+  en lugar de la foto con efecto Ken Burns. Recomendado: H.264, 1920×1080, <8 MB, sin audio.
+- **Fotos**: viven en `public/img` y se administran en `lib/images.ts`. Las del local
+  salen del IG @bodegon.lacade; las del estadio son de Wikimedia Commons (la nocturna
+  del hero y la hinchada son CC BY-SA 2.0 de Eddy Milfort — mantener la atribución del footer).
+- **Link de reservas / teléfono / IG**: en `data/menu.ts` (`LINKS`).
+- **Horarios**: en `data/menu.ts` (`HORARIOS`).
 
-To learn more about Next.js, take a look at the following resources:
+## Diseño
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Los lineamientos de marca y visuales están en `PRODUCT.md` y `DESIGN.md`:
+paleta navy/celeste tomada de la carta impresa, tipografía Anton + Archivo +
+Yellowtail, motion con `motion` (scroll-driven, con fallback para
+`prefers-reduced-motion`).
